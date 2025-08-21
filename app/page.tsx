@@ -1,3 +1,5 @@
+'use client'
+
 import Image from 'next/image';
 
 
@@ -16,7 +18,7 @@ export default function Home() {
       </div>
 
       {/* Header / Logo */}
-      <header className="mx-auto max-w-5xl px-6 py-10">
+      <header className="mx-auto max-w-5xl px-3 py-6">
         <div className="mx-auto flex w-full items-center justify-between">
           <div className="flex items-center gap-3">
             {/* Inline logo (brand orange) with a subtle pulse */}
@@ -30,10 +32,16 @@ export default function Home() {
               />
             
             </div>
-            <span className="text-xl font-semibold tracking-wide">CLOUD ON DEMAND</span>
+            <span className="text-2xl font-bold tracking-wide text-[#003594] drop-shadow-sm" 
+                  style={{
+                    fontFamily: '"CustomFont", "Segoe UI", "Segoe UI Web (West European)", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif',
+                    textShadow: '0 1px 2px rgba(0, 120, 212, 0.1), 0 2px 4px rgba(0, 0, 0, 0.05)'
+                  }}>
+              CLOUD ON DEMAND
+            </span>
           </div>
 
-          <span className="rounded-full border border-[#003594]/20 bg-white/70 px-3 py-1 text-xs font-medium text-[#003594] backdrop-blur">
+          <span className="mr-4 rounded-full border border-[#003594]/20 bg-white/70 px-6 py-4 text-md font-medium text-[#003594] backdrop-blur">
             Microsoft Partner
           </span>
         </div>
@@ -66,7 +74,7 @@ export default function Home() {
               {/* CTAs */}
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <a
-                  href="mailto:hello@cloudondemand.ro"
+                  href="mailto:contact@cloudondemand.ro"
                   className="rounded-xl bg-[#FF6500] px-5 py-3 text-sm font-semibold text-white shadow hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-[#FF6500]/40"
                 >
                   Contact us
@@ -83,28 +91,25 @@ export default function Home() {
             </div>
 
             {/* Card with animated logo lockup */}
-            <div className="relative">
-              <div className="mx-auto w-50">
-                    <Image
-                      src="/animation_pulse_SingleColorHex1_o96jqay5w.gif" // Replace with the path to your logo
-                      alt="Company Logo"
-                      width={250} // Set the desired width
-                      height={250} // Set the desired height
-                      priority // Ensures the logo is loaded quickly
-                    />
-                  </div>
-
-              {/* floating brand chips */}
-              <div className="pointer-events-none absolute -left-1 -top-2 h-7 w-7 animate-[fade_7s_ease-in-out_infinite] rounded-md bg-[#003594]" />
-              <div className="pointer-events-none absolute -right-2 bottom-2 h-5 w-5 animate-[fade_5s_ease-in-out_infinite] rounded-md bg-[#F6B500]" />
-              <div className="pointer-events-none absolute right-5 -top-2 h-2 w-2 animate-[fade_5s_ease-in-out_infinite] rounded-md bg-[#702082]" />
+            {/* Main logo container with proper sizing */}
+            <div className='flex items-center justify-center'>
+              <div className="relative w-80 h-80 flex items-center justify-center">
+                <Image
+                  src="/animation_pulse_SingleColorHex1_o96jqay5w.gif"
+                  alt="Company Logo"
+                  fill
+                  className="object-contain"
+                  priority
+                />
             </div>
-          </div>
-        </div>
+              </div>
+            </div>
+            </div>
+      
       </section>
 
       {/* Value props */}
-      <section className="mx-auto max-w-5xl px-6 pb-14">
+      <section className="mx-auto max-w-5xl px-6 pb-6">
         <div className="grid gap-4 md:grid-cols-3">
           {[
             {
@@ -139,14 +144,14 @@ export default function Home() {
       </section>
 
       {/* Email capture (no backend, just mailto fallback) */}
-      <section className="mx-auto max-w-3xl px-6 pb-24">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center">
+      <section className="mx-auto max-w-3xl px-6 pb-3">
+        <div className="rounded-2xl border border-slate-200 bg-white p-3 text-center">
           <h4 className="text-lg font-semibold">Be first to know when we launch</h4>
           <p className="mt-1 text-sm text-slate-600">
             Leave your email and we’ll notify you as soon as the site goes live.
           </p>
           <form
-            action="mailto:hello@cloudondemand.ro"
+            action="mailto:contact@cloudondemand.ro"
             method="post"
             encType="text/plain"
             className="mx-auto mt-5 flex max-w-md gap-2"
@@ -164,37 +169,16 @@ export default function Home() {
               Notify me
             </button>
           </form>
-          <p className="mt-3 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-slate-500">
             We respect your inbox. Unsubscribe anytime.
           </p>
         </div>
       </section>
 
       {/* Footer with brand palette */}
-      <footer className="border-t border-slate-200 bg-white/80">
-        <div className="mx-auto max-w-5xl px-6 py-8">
-          <div className="flex flex-wrap items-center gap-2">
-            {[
-              { name: "White", hex: "#FFFFFF" },
-              { name: "Orange", hex: "#FF6500" },
-              { name: "Blue", hex: "#003594" },
-              { name: "Yellow", hex: "#F6B500" },
-              { name: "Purple", hex: "#702082" },
-            ].map((c) => (
-              <div
-                key={c.hex}
-                className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2"
-              >
-                <span
-                  className="h-4 w-4 rounded"
-                  style={{ backgroundColor: c.hex }}
-                />
-                <span className="text-xs font-medium">{c.name}</span>
-                <span className="text-[10px] text-slate-500">{c.hex}</span>
-              </div>
-            ))}
-          </div>
-          <p className="mt-5 text-xs text-slate-500">
+      <footer className="absolute bottom-0 left-0 right-0 h-16 flex border-t border-slate-200 bg-white/80">
+        <div className="m-auto">
+          <p className="text-xs text-slate-500 m-auto">
             © {new Date().getFullYear()} Cloud on Demand. All rights reserved.
           </p>
         </div>
